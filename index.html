@@ -469,6 +469,70 @@
     </section>
 
     <!-- ============================================= -->
+    <!-- TARJETA DE LEALTAD                            -->
+    <!-- ============================================= -->
+    <section id="lealtad" class="hidden relative py-12 sm:py-16">
+        <div class="max-w-xl mx-auto px-4">
+            <div class="rounded-[2rem] p-3 sm:p-4 shadow-card" style="background:#822B3B">
+                <div class="rounded-[1.6rem] px-4 sm:px-6 py-6 text-center" style="background:#FDEFD2">
+                    <h2 class="font-extrabold tracking-wide text-lg sm:text-2xl" style="color:#822B3B">COMPENSAMOS TU LEALTAD</h2>
+                    <p id="lealtad-recompensa" class="text-xs sm:text-sm font-semibold mt-1" style="color:#822B3B"></p>
+
+                    <div id="lealtad-grid" class="grid grid-cols-5 gap-2 sm:gap-3 my-5"></div>
+
+                    <p id="lealtad-contador" class="text-sm font-bold" style="color:#822B3B">0 / 10 sellos</p>
+                    <p class="text-[11px] mt-1" style="color:#822B3B99">GRACIAS POR ELEGIRNOS</p>
+                </div>
+
+                <form id="lealtad-form" class="mt-3 flex flex-col sm:flex-row gap-2" autocomplete="off">
+                    <input id="lealtad-input" type="text" inputmode="text" placeholder="Tu número de WhatsApp o nombre"
+                        class="flex-1 px-4 py-3 rounded-full text-sm bg-white text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary">
+                    <button type="submit"
+                        class="px-6 py-3 rounded-full text-sm font-bold text-white bg-cb-secondary hover:bg-cb-secondary/80 transition-all">Consultar mi tarjeta</button>
+                </form>
+
+                <div id="lealtad-resultado" class="hidden mt-3 rounded-2xl bg-white/95 p-4 text-center">
+                    <p id="lealtad-msg" class="text-sm font-semibold text-cb-text"></p>
+                    <form id="lealtad-crear-form" class="hidden mt-3 space-y-2 text-left">
+                        <p id="lealtad-form-titulo" class="text-xs font-semibold text-cb-primary">Solicita tu tarjeta; será revisada y empezarás con 0 sellos.</p>
+                        <input id="lealtad-nombre" type="text" maxlength="60" placeholder="Tu nombre (opcional)"
+                            class="w-full px-3 py-2.5 rounded-xl border border-cb-secondary/30 bg-white text-sm text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary">
+                        <label for="lealtad-confirmar-whatsapp" class="block text-xs font-semibold text-cb-text">Tu WhatsApp</label>
+                        <div class="flex gap-2">
+                            <select id="lealtad-lada" aria-label="Código de país"
+                                class="px-2 py-2.5 rounded-xl border border-cb-secondary/30 bg-white text-sm text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary">
+                                <option value="+52">+52 México</option>
+                                <option value="+1">+1 EE. UU./Canadá</option>
+                                <option value="otro">Otro código</option>
+                            </select>
+                            <input id="lealtad-lada-otro" type="tel" inputmode="numeric" placeholder="+44" aria-label="Otro código de país"
+                                class="hidden w-20 px-2 py-2.5 rounded-xl border border-cb-secondary/30 bg-white text-sm text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary">
+                            <input id="lealtad-confirmar-whatsapp" type="tel" inputmode="numeric" placeholder="XXX-XXX-XXXX" required
+                                class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-cb-secondary/30 bg-white text-sm text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary">
+                        </div>
+                        <button id="lealtad-form-submit" type="submit"
+                            class="w-full px-5 py-2.5 rounded-full text-sm font-bold text-white bg-cb-primary hover:bg-cb-primary/90 transition-all">Solicitar mi tarjeta de lealtad</button>
+                        <button id="lealtad-form-cancelar" type="button"
+                            class="hidden w-full px-5 py-2 rounded-full text-xs font-bold text-cb-primary border border-cb-secondary/40 transition-all">Cancelar edición</button>
+                    </form>
+                    <div id="lealtad-solicitud" class="hidden mt-3 rounded-xl bg-cb-bg/60 border border-cb-secondary/30 p-3 text-left">
+                        <p class="text-xs font-bold text-cb-primary">Tu solicitud actual (pendiente)</p>
+                        <p id="lealtad-solicitud-datos" class="text-sm text-cb-text mt-1"></p>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <button id="lealtad-solicitud-editar" type="button"
+                                class="px-4 py-2 rounded-full text-xs font-bold text-white bg-cb-primary">✏️ Editar</button>
+                            <button id="lealtad-solicitud-cancelar" type="button"
+                                class="px-4 py-2 rounded-full text-xs font-bold text-red-700 border border-red-300">Cancelar solicitud</button>
+                        </div>
+                    </div>
+                    <a id="lealtad-wa" href="#" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 mt-3 px-5 py-2.5 rounded-full text-sm font-bold text-white bg-cb-wa hover:opacity-90 transition-all"></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
     <!-- TOAST NOTIFICATIONS                           -->
     <!-- ============================================= -->
     <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none"></div>
@@ -661,7 +725,7 @@
     <!-- SCRIPTS                                       -->
     <!-- ============================================= -->
     <script>
-        const WHATSAPP_NUMBER = '5215500000000';
+        const WHATSAPP_NUMBER = '524131012299';
         const STORAGE_KEYS = {
             CARRITO: 'cookie_bliss_carrito'
         };
@@ -804,9 +868,11 @@
         let carrito = {};
         let pedidosAbiertos = true;
         let currentIndex = 0;
-        let cierreManualRemoto = false; // true = pedidos cerrados manualmente desde admin (Firestore)
+        let modoPedidosRemoto = 'auto'; // auto, abierto o cerrado
+        let cierreManualRemoto = false;
         let horaCierre = '13:00';       // hora límite del martes (HH:MM), configurable desde admin
         let primerSnapshotCloud = true; // evita mostrar toast en la primera carga
+        let ultimoMenusJson = '';       // evita avisar "menú actualizado" cuando solo cambian otros datos
         let menuActivoId = null;        // id del menú activo por rotación semanal
 
         // =============================================
@@ -884,6 +950,373 @@
             }
         }
 
+        // =============================================
+        // TARJETA DE LEALTAD (10 sellos, datos en Firestore)
+        // =============================================
+        const LEALTAD_KEY = 'cookie_bliss_lealtad_consulta';
+        const DEVICE_KEY = 'cookie_bliss_device_id';
+        let lealtadConfig = { activo: false, recompensa: '1 galleta gratis' };
+        let clientesLealtad = {};
+        let solicitudesLealtad = {};
+        let lealtadConsulta = '';
+        let lealtadEditando = false;
+        let lealtadFormVisible = false;
+
+        const soloDigitos = (s) => String(s || '').replace(/\D/g, '');
+        const esConsultaWhatsApp = (s) => /^[\d\s()+-]+$/.test(String(s || '').trim()) && soloDigitos(s).length === 10;
+
+        function obtenerDeviceId() {
+            let id = '';
+            try { id = localStorage.getItem(DEVICE_KEY) || ''; } catch (e) { }
+            if (!id) {
+                id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'dev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);
+                try { localStorage.setItem(DEVICE_KEY, id); } catch (e) { }
+            }
+            return id;
+        }
+        const DEVICE_ID = obtenerDeviceId();
+
+        // Formato de teléfono: XXX-XXX-XXXX (se guarda siempre solo con dígitos)
+        function formatearTelefono(d) {
+            d = soloDigitos(d).slice(0, 10);
+            if (d.length > 6) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+            if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+            return d;
+        }
+
+        function codigoPaisActual(select, otro) {
+            if (select.value !== 'otro') return select.value;
+            const d = soloDigitos(otro.value);
+            return d ? '+' + d.slice(0, 3) : '';
+        }
+
+        function fijarCodigoPais(select, otro, codigo) {
+            const c = codigo || '+52';
+            if (c === '+52' || c === '+1') {
+                select.value = c;
+                otro.classList.add('hidden');
+                otro.value = '';
+            } else {
+                select.value = 'otro';
+                otro.classList.remove('hidden');
+                otro.value = c;
+            }
+        }
+
+        function enlazarTelefono(input, select, otro) {
+            const procesar = () => {
+                const raw = input.value.trim();
+                let resto = raw;
+                const m = raw.match(/^\+\s*(52|1)/);
+                if (m) {
+                    fijarCodigoPais(select, otro, '+' + m[1]);
+                    resto = raw.slice(m[0].length);
+                } else if (raw.startsWith('+')) {
+                    return;
+                }
+                let d = soloDigitos(resto);
+                const cod = soloDigitos(codigoPaisActual(select, otro));
+                if (!m && d.length > 10 && cod && d.startsWith(cod)) d = d.slice(cod.length);
+                input.value = formatearTelefono(d);
+            };
+            input.addEventListener('input', procesar);
+            select.addEventListener('change', () => {
+                otro.classList.toggle('hidden', select.value !== 'otro');
+                (select.value === 'otro' ? otro : input).focus();
+                procesar();
+            });
+            otro.addEventListener('input', () => {
+                const d = soloDigitos(otro.value).slice(0, 3);
+                otro.value = d ? '+' + d : '';
+            });
+        }
+
+        // El campo de consulta acepta nombre o teléfono: solo se da formato si parece teléfono
+        function formatearConsulta(raw) {
+            const t = String(raw || '').trim();
+            if (!t || !/^[\d\s()+-]+$/.test(t)) return raw;
+            let resto = t;
+            const m = t.match(/^\+\s*(52|1)/);
+            if (m) resto = t.slice(m[0].length);
+            else if (t.startsWith('+')) return raw;
+            let d = soloDigitos(resto);
+            if (!m && ((d.length === 12 && d.startsWith('52')) || (d.length === 11 && d.startsWith('1')))) d = d.slice(d.startsWith('52') ? 2 : 1);
+            return formatearTelefono(d);
+        }
+
+        function obtenerMiSolicitud() {
+            const pendientes = Object.values(solicitudesLealtad || {}).filter(s => s && s.estado === 'pendiente');
+            const dig = esConsultaWhatsApp(lealtadConsulta) ? soloDigitos(lealtadConsulta).slice(-10) : '';
+            return pendientes.find(s => s.deviceId === DEVICE_ID)
+                || (dig && pendientes.find(s => soloDigitos(s.whatsapp).slice(-10) === dig))
+                || null;
+        }
+
+        function buscarClienteLealtad(texto) {
+            const q = String(texto || '').trim();
+            if (!q) return null;
+            const lista = Object.values(clientesLealtad || {});
+            const dig = soloDigitos(q);
+            if (dig.length >= 7 && dig.length >= q.replace(/[\s()+-]/g, '').length) {
+                const ult = dig.slice(-10);
+                return lista.find(c => soloDigitos(c.whatsapp).slice(-10) === ult) || null;
+            }
+            const n = q.toLowerCase();
+            return lista.find(c => (c.nombre || '').toLowerCase() === n)
+                || lista.find(c => (c.nombre || '').toLowerCase().includes(n)) || null;
+        }
+
+        function pintarSellos(n, listo) {
+            const grid = document.getElementById('lealtad-grid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'aspect-square rounded-full flex items-center justify-center overflow-hidden transition-all';
+                if (i <= n) {
+                    slot.style.background = '#F7C9BD';
+                    slot.innerHTML = '<img src="sello.jpeg" alt="Sello ganado" class="w-full h-full object-contain scale-125" style="mix-blend-mode:multiply">';
+                } else {
+                    slot.style.background = '#F4A58E';
+                    slot.style.opacity = '.55';
+                    slot.textContent = i === 10 ? '🎁' : '';
+                    slot.className += ' text-lg sm:text-2xl';
+                }
+                if (listo) slot.classList.add('ring-2', 'ring-[#822B3B]');
+                grid.appendChild(slot);
+            }
+        }
+
+        function renderLealtad() {
+            const sec = document.getElementById('lealtad');
+            sec.classList.toggle('hidden', !lealtadConfig.activo);
+            if (!lealtadConfig.activo) return;
+
+            const recompensa = lealtadConfig.recompensa || '1 galleta gratis';
+            document.getElementById('lealtad-recompensa').textContent = `Al completar 10 sellos: ${recompensa} 🎁`;
+
+            const resultado = document.getElementById('lealtad-resultado');
+            const msg = document.getElementById('lealtad-msg');
+            const wa = document.getElementById('lealtad-wa');
+            const crearForm = document.getElementById('lealtad-crear-form');
+            const panelSolicitud = document.getElementById('lealtad-solicitud');
+            const cliente = buscarClienteLealtad(lealtadConsulta);
+            const solicitud = cliente ? null : obtenerMiSolicitud();
+            if (!solicitud) lealtadEditando = false;
+            const sellos = cliente ? Math.max(0, Math.min(10, parseInt(cliente.sellos, 10) || 0)) : 0;
+            const listo = sellos >= 10;
+
+            pintarSellos(sellos, listo);
+            document.getElementById('lealtad-contador').textContent = `${sellos} / 10 sellos`;
+
+            const ocultarFormulario = () => { crearForm.classList.add('hidden'); lealtadFormVisible = false; };
+            const mostrarFormulario = (titulo, boton, editando) => {
+                const estabaOculto = crearForm.classList.contains('hidden');
+                crearForm.classList.remove('hidden');
+                document.getElementById('lealtad-form-titulo').textContent = titulo;
+                document.getElementById('lealtad-form-submit').textContent = boton;
+                document.getElementById('lealtad-form-cancelar').classList.toggle('hidden', !editando);
+                if (estabaOculto || !lealtadFormVisible) {
+                    if (!editando) {
+                        document.getElementById('lealtad-nombre').value = '';
+                        const num = soloDigitos(lealtadConsulta).slice(-10);
+                        document.getElementById('lealtad-confirmar-whatsapp').value = esConsultaWhatsApp(lealtadConsulta) ? formatearTelefono(num) : '';
+                        fijarCodigoPais(document.getElementById('lealtad-lada'), document.getElementById('lealtad-lada-otro'), '+52');
+                    }
+                }
+                lealtadFormVisible = true;
+            };
+
+            if (!lealtadConsulta.trim() && !solicitud) {
+                resultado.classList.add('hidden');
+                return;
+            }
+            resultado.classList.remove('hidden');
+            panelSolicitud.classList.add('hidden');
+            const abrir = (texto) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
+
+            if (cliente) {
+                ocultarFormulario();
+                wa.classList.remove('hidden');
+                if (listo) {
+                    msg.textContent = `🎉 ¡Felicidades${cliente.nombre ? ', ' + cliente.nombre : ''}! Completaste 10/10 sellos. Tu recompensa está lista: ${recompensa}.`;
+                    wa.textContent = '🎁 Reclamar mi recompensa por WhatsApp';
+                    wa.href = abrir(`¡Hola! Completé mis 10 sellos de lealtad en Cookie Bliss y quiero reclamar mi recompensa: ${recompensa}. Mi número: ${cliente.whatsapp}.`);
+                } else {
+                    const faltan = 10 - sellos;
+                    msg.textContent = `${cliente.nombre ? cliente.nombre + ', ' : ''}llevas ${sellos}/10 sellos. ¡Te ${faltan === 1 ? 'falta 1 sello' : 'faltan ' + faltan + ' sellos'} para tu recompensa!`;
+                    wa.textContent = '💬 Hacer un pedido por WhatsApp';
+                    wa.href = abrir('¡Hola! Quiero hacer un pedido en Cookie Bliss.');
+                }
+            } else if (solicitud) {
+                wa.classList.add('hidden');
+                if (lealtadEditando) {
+                    msg.textContent = 'Edita los datos de tu solicitud y guarda los cambios.';
+                    mostrarFormulario('Editar solicitud', 'Guardar cambios', true);
+                } else {
+                    ocultarFormulario();
+                    msg.textContent = 'Ya tienes una solicitud de tarjeta pendiente. Te avisaremos cuando sea aprobada. 🍪';
+                    panelSolicitud.classList.remove('hidden');
+                    document.getElementById('lealtad-solicitud-datos').textContent =
+                        `${solicitud.nombre ? solicitud.nombre + ' · ' : ''}${solicitud.lada || '+52'} ${formatearTelefono(solicitud.whatsapp)}`;
+                }
+            } else {
+                const numero = soloDigitos(lealtadConsulta);
+                const puedeCrear = esConsultaWhatsApp(lealtadConsulta);
+                msg.textContent = puedeCrear
+                    ? 'Aún no encontramos una tarjeta con ese número. Llevas 0/10 sellos; puedes solicitarla aquí. 🍪'
+                    : 'Aún no encontramos una tarjeta. Consulta con tu WhatsApp de 10 dígitos para solicitarla, o escríbenos por WhatsApp. 🍪';
+                if (puedeCrear) mostrarFormulario('Solicita tu tarjeta; será revisada y empezarás con 0 sellos.', 'Solicitar mi tarjeta de lealtad', false);
+                else ocultarFormulario();
+                wa.classList.toggle('hidden', puedeCrear);
+                wa.textContent = '💬 Pedir mi tarjeta por WhatsApp';
+                wa.href = abrir('¡Hola! Me gustaría registrar mi tarjeta de lealtad de Cookie Bliss. Mi número es ' + (numero || lealtadConsulta.trim()) + '.');
+            }
+        }
+
+        function initLealtadUI() {
+            const input = document.getElementById('lealtad-input');
+            const inputTel = document.getElementById('lealtad-confirmar-whatsapp');
+            const selLada = document.getElementById('lealtad-lada');
+            const otroLada = document.getElementById('lealtad-lada-otro');
+            const refDoc = () => db.collection('configuracion').doc('datos_tienda');
+            const borrar = () => firebase.firestore.FieldValue.delete();
+
+            try { lealtadConsulta = localStorage.getItem(LEALTAD_KEY) || ''; } catch (e) { lealtadConsulta = ''; }
+            input.value = formatearConsulta(lealtadConsulta);
+            enlazarTelefono(inputTel, selLada, otroLada);
+            input.addEventListener('input', () => { input.value = formatearConsulta(input.value); });
+
+            document.getElementById('lealtad-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const valor = input.value.trim();
+                lealtadConsulta = esConsultaWhatsApp(valor) ? soloDigitos(valor).slice(-10) : valor;
+                lealtadEditando = false;
+                try { localStorage.setItem(LEALTAD_KEY, lealtadConsulta); } catch (err) { }
+                renderLealtad();
+            });
+
+            document.getElementById('lealtad-solicitud-editar').addEventListener('click', () => {
+                const s = obtenerMiSolicitud();
+                if (!s) return;
+                document.getElementById('lealtad-nombre').value = s.nombre || '';
+                fijarCodigoPais(selLada, otroLada, s.lada || '+52');
+                inputTel.value = formatearTelefono(s.whatsapp);
+                lealtadEditando = true;
+                lealtadFormVisible = false;
+                renderLealtad();
+            });
+
+            document.getElementById('lealtad-form-cancelar').addEventListener('click', () => {
+                lealtadEditando = false;
+                renderLealtad();
+            });
+
+            document.getElementById('lealtad-solicitud-cancelar').addEventListener('click', async () => {
+                const s = obtenerMiSolicitud();
+                if (!s) return;
+                if (!confirm('¿Cancelar tu solicitud de tarjeta de lealtad?')) return;
+                try {
+                    await refDoc().update({ ['solicitudesLealtad.' + s.id]: borrar() });
+                    delete solicitudesLealtad[s.id];
+                    lealtadEditando = false;
+                    renderLealtad();
+                    mostrarToast('Solicitud cancelada', 'exito');
+                } catch (error) {
+                    console.error('[Cookie Bliss] Error cancelando solicitud:', error);
+                    mostrarToast('No pudimos cancelar tu solicitud. Inténtalo de nuevo.', 'error');
+                }
+            });
+
+            document.getElementById('lealtad-crear-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const msg = document.getElementById('lealtad-msg');
+                const id = soloDigitos(inputTel.value).slice(0, 10);
+                const lada = codigoPaisActual(selLada, otroLada);
+                if (id.length !== 10) {
+                    msg.textContent = 'Escribe tu WhatsApp completo (10 dígitos).';
+                    return;
+                }
+                if (!/^\+\d{1,3}$/.test(lada)) {
+                    msg.textContent = 'Escribe un código de país válido (ej. +52).';
+                    return;
+                }
+
+                const nombre = document.getElementById('lealtad-nombre').value.trim();
+                const editando = lealtadEditando;
+                const previa = editando ? obtenerMiSolicitud() : null;
+                const idPrevio = previa ? previa.id : null;
+                if (editando && !previa) {
+                    lealtadEditando = false;
+                    renderLealtad();
+                    return;
+                }
+                let resultado = 'ok';
+                let registro = null;
+                const ref = refDoc();
+                try {
+                    await db.runTransaction(async (transaction) => {
+                        resultado = 'ok';
+                        const snap = await transaction.get(ref);
+                        const data = snap.exists ? snap.data() : {};
+                        const clientes = data.clientesLealtad || {};
+                        const solics = data.solicitudesLealtad || {};
+                        if (Object.values(clientes).some(c => soloDigitos(c.whatsapp).slice(-10) === id)) {
+                            resultado = 'ya-cliente';
+                            return;
+                        }
+                        const pendientes = Object.values(solics).filter(s => s && s.estado === 'pendiente');
+                        const mismoNumero = pendientes.find(s => soloDigitos(s.whatsapp).slice(-10) === id);
+                        if (editando) {
+                            if (!solics[idPrevio]) { resultado = 'inexistente'; return; }
+                            if (mismoNumero && mismoNumero.id !== idPrevio) { resultado = 'duplicada'; return; }
+                        } else if (mismoNumero || pendientes.some(s => s.deviceId === DEVICE_ID)) {
+                            resultado = 'duplicada';
+                            return;
+                        }
+                        registro = {
+                            id, nombre, whatsapp: id, lada,
+                            estado: 'pendiente', sellos: 0, canjes: 0,
+                            deviceId: DEVICE_ID,
+                            creadoEn: (editando && solics[idPrevio] && solics[idPrevio].creadoEn) || Date.now(),
+                            actualizadoEn: Date.now()
+                        };
+                        if (snap.exists) {
+                            const cambios = { ['solicitudesLealtad.' + id]: registro };
+                            if (editando && idPrevio !== id) cambios['solicitudesLealtad.' + idPrevio] = borrar();
+                            transaction.update(ref, cambios);
+                        } else {
+                            transaction.set(ref, { solicitudesLealtad: { [id]: registro } }, { merge: true });
+                        }
+                    });
+
+                    if (resultado === 'ok') {
+                        if (idPrevio && idPrevio !== id) delete solicitudesLealtad[idPrevio];
+                        solicitudesLealtad[id] = registro;
+                        lealtadConsulta = id;
+                        input.value = formatearTelefono(id);
+                        try { localStorage.setItem(LEALTAD_KEY, id); } catch (err) { }
+                        lealtadEditando = false;
+                        lealtadFormVisible = false;
+                        renderLealtad();
+                        mostrarToast(editando ? 'Solicitud actualizada ✅' : 'Solicitud enviada ✅', 'exito');
+                    } else {
+                        lealtadEditando = false;
+                        if (resultado === 'ya-cliente') {
+                            lealtadConsulta = id;
+                            input.value = formatearTelefono(id);
+                            try { localStorage.setItem(LEALTAD_KEY, id); } catch (err) { }
+                        }
+                        renderLealtad();
+                        if (resultado === 'duplicada') msg.textContent = 'Ya existe una solicitud pendiente con ese número o desde este dispositivo.';
+                        if (resultado === 'inexistente') msg.textContent = 'Tu solicitud ya fue procesada. Consulta tu tarjeta.';
+                    }
+                } catch (error) {
+                    console.error('[Cookie Bliss] Error enviando solicitud de lealtad:', error);
+                    msg.textContent = 'No pudimos enviar tu solicitud. Inténtalo de nuevo en un momento.';
+                }
+            });
+        }
+
         function iniciarSincronizacionCloud() {
             db.collection('configuracion').doc('datos_tienda').onSnapshot((doc) => {
                 if (!doc.exists) {
@@ -895,22 +1328,33 @@
                 let datosActualizados = false;
 
                 if (Array.isArray(data.menus) && data.menus.length > 0) {
+                    const menusJson = JSON.stringify(data.menus);
                     MENUS_DATA = data.menus;
                     normalizarImagenes(MENUS_DATA);
                     menuActivoId = null;
                     aplicarRotacionAutomatica();
-                    datosActualizados = true;
+                    datosActualizados = menusJson !== ultimoMenusJson;
+                    ultimoMenusJson = menusJson;
                 }
 
-                cierreManualRemoto = !!(data.config && data.config.cierreManual === true);
+                const cfg = data.config || {};
+                modoPedidosRemoto = ['auto', 'abierto', 'cerrado'].includes(cfg.pedidosModo)
+                    ? cfg.pedidosModo
+                    : (cfg.cierreManual === true ? 'cerrado' : 'auto');
+                cierreManualRemoto = modoPedidosRemoto === 'cerrado';
                 const horaNueva = data.config && /^\d{1,2}:\d{2}$/.test(data.config.horaCierre) ? data.config.horaCierre : '13:00';
                 if (horaNueva !== horaCierre) {
                     horaCierre = horaNueva;
                     actualizarTextosHora();
                 }
 
-                const cfg = data.config || {};
                 actualizarAviso(cfg.avisoActivo === true, cfg.avisoImagen || '');
+
+                const l = cfg.lealtad || {};
+                lealtadConfig = { activo: l.activo === true, recompensa: l.recompensa || '1 galleta gratis' };
+                clientesLealtad = (data.clientesLealtad && typeof data.clientesLealtad === 'object') ? data.clientesLealtad : {};
+                solicitudesLealtad = (data.solicitudesLealtad && typeof data.solicitudesLealtad === 'object') ? data.solicitudesLealtad : {};
+                renderLealtad();
 
                 renderMenuCarousel();
                 updateCountdown();
@@ -1006,7 +1450,7 @@
             document.getElementById('cart-total').textContent = formatearPrecio(total);
 
             const btnWA = document.getElementById('btn-whatsapp');
-            btnWA.disabled = items.length === 0;
+            btnWA.disabled = items.length === 0 || !pedidosAbiertos;
 
             if (items.length === 0) {
                 container.innerHTML = `
@@ -1108,6 +1552,10 @@
 
         function enviarPedidoPorWhatsApp() {
             const items = Object.values(carrito);
+            if (!pedidosAbiertos) {
+                mostrarToast('Los pedidos están cerrados. Vuelve pronto 🍪', 'cerrado');
+                return;
+            }
             if (items.length === 0) {
                 mostrarToast('Tu carrito está vacío', 'cerrado');
                 return;
@@ -1142,6 +1590,10 @@
         function renderMenuCarousel() {
             const carousel = document.getElementById('menu-carousel');
             carousel.innerHTML = '';
+            if (currentIndex >= MENUS_DATA.length || currentIndex < 0) currentIndex = 0;
+            const variasRotaciones = MENUS_DATA.length > 1;
+            ['nav-prev', 'nav-next'].forEach(id => { const b = document.getElementById(id); if (b) b.style.display = variasRotaciones ? '' : 'none'; });
+            document.getElementById('carousel-dots').style.display = variasRotaciones ? '' : 'none';
 
             MENUS_DATA.forEach((menu) => {
                 const card = document.createElement('article');
@@ -1149,6 +1601,7 @@
                 card.dataset.menuId = menu.id;
 
                 const badgeClass = menu.activo ? 'bg-cb-primary text-white' : 'bg-cb-text/40 text-white/90';
+                const totalProductos = (menu.productos || []).length;
 
                 let html = `
                   <div class="px-5 pt-5 pb-3">
@@ -1157,13 +1610,13 @@
                     </span>
                     <h3 class="text-xl sm:text-2xl font-extrabold text-cb-primary pointer-events-none">${menu.nombre}</h3>
                     <p class="text-xs sm:text-sm text-cb-text/60 mt-1 pointer-events-none">
-                      ${menu.activo ? '3 galletas + 1 pay disponibles' : 'Rotación futura'}
+                      ${menu.activo ? `${totalProductos} productos disponibles` : 'Rotación futura'}
                     </p>
                   </div>
                   <div class="px-4 pb-4 grid grid-cols-2 gap-3">
                 `;
 
-                menu.productos.forEach(prod => {
+                (menu.productos || []).forEach(prod => {
                     const tipoLabel = prod.tipo === 'pay' ? 'Pay' : 'Galleta';
                     const tipoColor = prod.tipo === 'pay' ? 'bg-cb-secondary/30 text-cb-primary' : 'bg-cb-secondary/20 text-cb-primary';
                     const botonDeshabilitado = !menu.activo || !pedidosAbiertos;
@@ -1244,7 +1697,8 @@
 
         function goToMenu(index) {
             const total = MENUS_DATA.length;
-            currentIndex = ((index % total) + total) % total;
+            if (total < 2) return;
+            currentIndex =  ((index % total) + total) % total;
             updateCarouselPosition();
             updateActiveDot();
         }
@@ -1327,9 +1781,11 @@
             if (aplicarRotacionAutomatica()) renderMenuCarousel();
 
             const diff = getCierreSemana() - new Date();
-            const abierto = diff > 0 && !cierreManualRemoto;
+            const abierto = modoPedidosRemoto === 'abierto'
+                || (modoPedidosRemoto === 'auto' && diff > 0);
 
-            if (abierto) {
+            const mostrarTemporizador = abierto && modoPedidosRemoto === 'auto';
+            if (mostrarTemporizador) {
                 const days = Math.floor(diff / (1000 * 60 * 60 * 24));
                 const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
                 const minutes = Math.floor((diff / (1000 * 60)) % 60);
@@ -1342,6 +1798,7 @@
             }
 
             actualizarEstadoPedidos(abierto);
+            document.getElementById('timer-block').classList.toggle('hidden', !mostrarTemporizador);
         }
 
         function actualizarEstadoPedidos(isOpen) {
@@ -1374,7 +1831,10 @@
                     : 'Los pedidos de la próxima semana abren el lunes. ¡Vuelve pronto!';
             }
 
-            if (anterior !== isOpen) renderMenuCarousel();
+            if (anterior !== isOpen) {
+                renderMenuCarousel();
+                renderCartItems();
+            }
         }
 
         // DELEGACIÓN GLOBAL DE EVENTOS
@@ -1392,6 +1852,7 @@
             updateCountdown();
             setInterval(updateCountdown, 1000);
 
+            initLealtadUI();
             iniciarSincronizacionCloud();
 
             document.getElementById('aviso-bubble').addEventListener('click', abrirAviso);

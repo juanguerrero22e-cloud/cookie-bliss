@@ -347,11 +347,11 @@
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-cb-primary">Menú Activo de la Semana</h2>
                         <p class="text-xs sm:text-sm text-cb-text/60 mt-0.5">La rotación es automática: cada lunes
-                            cambia al siguiente menú (A → B → C). Aquí puedes ver cuál está activo.</p>
+                                                    cambia a la siguiente rotación. Aquí puedes ver cuál está activa.</p>
                     </div>
                 </div>
 
-                <div id="menu-selector" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div id="menu-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                     <!-- Se inyecta desde JS -->
                 </div>
 
@@ -378,22 +378,16 @@
 
                     <!-- Cierre manual -->
                     <div class="bg-cb-bg/40 rounded-2xl p-4 border border-cb-secondary/10">
-                        <label class="block text-xs font-bold text-cb-primary uppercase tracking-wide mb-2">
-                            Cerrar pedidos manualmente
+                        <label for="pedidos-modo" class="block text-xs font-bold text-cb-primary uppercase tracking-wide mb-2">
+                            Estado de los pedidos
                         </label>
-                        <div
-                            class="flex items-center justify-between bg-cb-card rounded-xl px-4 py-3 border border-cb-secondary/30">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="alert-triangle" class="w-4 h-4 text-cb-secondary"></i>
-                                <span id="manual-close-label" class="text-sm font-semibold text-cb-text">Pedidos
-                                    abiertos</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="toggle-manual-close">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <p class="text-[11px] text-cb-text/50 mt-2">Switch de emergencia. Bloquea todas las compras.</p>
+                        <select id="pedidos-modo"
+                            class="w-full px-4 py-3 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                            <option value="auto">Automático (según horario)</option>
+                            <option value="abierto">Abiertos manualmente (ignorar horario)</option>
+                            <option value="cerrado">Cerrados manualmente</option>
+                        </select>
+                        <p class="text-[11px] text-cb-text/50 mt-2">La apertura y el cierre manuales tienen prioridad sobre el temporizador. Selecciona Automático para volver al horario semanal.</p>
                     </div>
 
                 </div>
@@ -481,8 +475,83 @@
             </section>
 
             <!-- ============================================= -->
+            <!-- SECCIÓN: TARJETA DE LEALTAD                   -->
+            <!-- ============================================= -->
+            <section
+                class="bg-cb-card rounded-3xl shadow-card border border-cb-secondary/20 p-5 sm:p-7 animate-fade-in">
+                <div class="flex items-start gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-full bg-cb-secondary/20 flex items-center justify-center shrink-0">
+                        <i data-lucide="heart" class="w-5 h-5 text-cb-primary"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-cb-primary">Tarjeta de Lealtad (10 Sellos)</h2>
+                        <p class="text-xs sm:text-sm text-cb-text/60 mt-0.5">Registra clientes y suma sellos. Ellos consultan su tarjeta desde la tienda.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                    <div class="flex items-center justify-between bg-cb-bg/40 rounded-xl px-4 py-3 border border-cb-secondary/30">
+                        <span id="lealtad-label" class="text-sm font-semibold text-cb-text">Lealtad desactivada</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-lealtad">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="lealtad-recompensa-input" maxlength="80" placeholder="Recompensa (ej. 1 galleta gratis)"
+                            class="flex-1 min-w-0 px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                        <button id="btn-save-lealtad" type="button"
+                            class="bg-cb-primary hover:bg-cb-primary/90 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow-soft transition-all">Guardar</button>
+                    </div>
+                </div>
+
+                <div id="lealtad-solicitudes" class="hidden mb-5 rounded-2xl border-2 border-cb-secondary/40 bg-cb-secondary/10 p-4">
+                    <h3 class="text-sm font-extrabold text-cb-primary mb-2">📥 Solicitudes pendientes <span id="lealtad-solicitudes-total" class="text-cb-text/60 font-semibold"></span></h3>
+                    <div id="lealtad-solicitudes-lista" class="space-y-2"></div>
+                </div>
+
+                <form id="form-cliente" class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr_auto] gap-2 mb-5 bg-cb-bg/40 rounded-2xl p-3 border border-cb-secondary/20">
+                    <input type="text" id="cliente-nombre" maxlength="60" placeholder="Nombre (opcional)"
+                        class="px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                    <div class="flex gap-2">
+                        <select id="cliente-lada" aria-label="Código de país"
+                            class="px-2 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                            <option value="+52">+52 México</option>
+                            <option value="+1">+1 EE. UU./Canadá</option>
+                            <option value="otro">Otro código</option>
+                        </select>
+                        <input type="tel" id="cliente-lada-otro" placeholder="+44" aria-label="Otro código de país"
+                            class="hidden w-20 px-2 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                    </div>
+                    <input type="tel" id="cliente-whatsapp" placeholder="XXX-XXX-XXXX" required
+                        class="px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                    <button type="submit"
+                        class="bg-cb-secondary hover:bg-cb-secondary/80 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all">+ Registrar cliente</button>
+                </form>
+
+                <input type="search" id="cliente-buscar" placeholder="🔎 Buscar por nombre o WhatsApp"
+                    class="w-full mb-3 px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                <div id="lealtad-crear-rapido" class="hidden mb-3 rounded-2xl border border-cb-secondary/30 bg-cb-bg/50 p-4">
+                    <p class="text-sm font-bold text-cb-primary mb-2">Este WhatsApp aún no tiene tarjeta</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="lealtad-rapido-nombre" type="text" maxlength="60" placeholder="Nombre (opcional)"
+                            class="flex-1 px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                        <label class="inline-flex items-center gap-2 px-2 text-xs font-semibold text-cb-text">
+                            <input id="lealtad-rapido-sello" type="checkbox" class="accent-cb-primary">
+                            Sumar primer sello
+                        </label>
+                        <button id="btn-lealtad-crear-rapido" type="button"
+                            class="bg-cb-primary hover:bg-cb-primary/90 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition-all">Crear tarjeta</button>
+                    </div>
+                </div>
+                <p id="lealtad-resumen" class="text-xs text-cb-text/60 mb-2"></p>
+                <div id="lealtad-lista" class="space-y-2 max-h-[28rem] overflow-y-auto pr-1"></div>
+            </section>
+
+            <!-- ============================================= -->
             <!-- SECCIÓN C: EDITOR DE PRODUCTOS                -->
             <!-- ============================================= -->
+
             <section
                 class="bg-cb-card rounded-3xl shadow-card border border-cb-secondary/20 p-5 sm:p-7 animate-fade-in">
                 <div class="flex items-start gap-3 mb-5">
@@ -491,28 +560,31 @@
                     </div>
                     <div>
                         <h2 class="text-lg sm:text-xl font-extrabold text-cb-primary">Editor de Productos</h2>
-                        <p class="text-xs sm:text-sm text-cb-text/60 mt-0.5">3 galletas + 1 pay por cada menú. Edita
-                            nombres, descripciones, precios e imágenes.</p>
+                        <p class="text-xs sm:text-sm text-cb-text/60 mt-0.5">Edita, agrega o elimina productos en cada rotación.</p>
                     </div>
                 </div>
 
                 <!-- Pestañas por menú -->
-                <div class="flex gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
-                    <button data-tab="semana-a"
-                        class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-cb-primary text-white">
-                        Menú A
+                <div id="menu-tabs" class="flex gap-2 mb-3 overflow-x-auto no-scrollbar pb-1">
+                    <!-- Se inyecta desde JS -->
+                </div>
+                <div class="flex flex-wrap gap-2 mb-5">
+                    <button id="btn-add-rotation" type="button"
+                        class="inline-flex items-center gap-2 bg-cb-primary hover:bg-cb-primary/90 text-white font-bold px-5 py-2.5 rounded-full text-sm transition-all">
+                        + Nueva rotación
                     </button>
-                    <button data-tab="semana-b"
-                        class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-cb-bg text-cb-text hover:bg-cb-secondary/20">
-                        Menú B
-                    </button>
-                    <button data-tab="semana-c"
-                        class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-cb-bg text-cb-text hover:bg-cb-secondary/20">
-                        Menú C
+                    <button id="btn-delete-rotation" type="button"
+                        class="inline-flex items-center gap-2 text-red-700 border border-red-300 hover:bg-red-50 font-bold px-5 py-2.5 rounded-full text-sm transition-all">
+                        🗑️ Eliminar rotación
                     </button>
                 </div>
 
                 <!-- Contenedor de productos -->
+                <button id="btn-add-product" type="button"
+                    class="mb-4 inline-flex items-center gap-2 bg-cb-secondary hover:bg-cb-secondary/80 text-white font-bold px-5 py-2.5 rounded-full text-sm transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    + Agregar producto / tarjeta
+                </button>
                 <div id="products-editor" class="space-y-4">
                     <!-- Se inyecta desde JS -->
                 </div>
@@ -637,17 +709,22 @@
 
         const DEFAULT_CONFIG = {
             cierreManual: false,
+            pedidosModo: 'auto',
             horaCierre: '13:00',
             avisoActivo: false,
-            avisoImagen: ''
+            avisoImagen: '',
+            lealtad: { activo: false, recompensa: '1 galleta gratis' }
         };
 
         // =============================================
         // ESTADO
         // =============================================
         let menusData = JSON.parse(JSON.stringify(DEFAULT_MENUS));
-        let config = { ...DEFAULT_CONFIG };
+        let config = { ...DEFAULT_CONFIG, lealtad: { ...DEFAULT_CONFIG.lealtad } };
+        let clientesLealtad = {};
+        let solicitudesLealtad = {};
         let activeTab = 'semana-a';
+        let unsubscribeLealtadSnapshot = null;
 
         // =============================================
         // UTILIDADES
@@ -734,6 +811,12 @@
                     ? data.menus
                     : JSON.parse(JSON.stringify(DEFAULT_MENUS));
                 config = { ...DEFAULT_CONFIG, ...(data.config || {}) };
+                config.lealtad = { ...DEFAULT_CONFIG.lealtad, ...(config.lealtad || {}) };
+                config.pedidosModo = ['auto', 'abierto', 'cerrado'].includes(data.config && data.config.pedidosModo)
+                    ? data.config.pedidosModo
+                    : (data.config && data.config.cierreManual === true ? 'cerrado' : 'auto');
+                clientesLealtad = (data.clientesLealtad && typeof data.clientesLealtad === 'object') ? data.clientesLealtad : {};
+                solicitudesLealtad = (data.solicitudesLealtad && typeof data.solicitudesLealtad === 'object') ? data.solicitudesLealtad : {};
                 delete config.galletasVendidas;
                 delete config.metaGalletas;
                 delete config.fechaCierre;
@@ -743,8 +826,8 @@
             } catch (e) {
                 console.error('[Cookie Bliss] Error leyendo Firestore:', e);
                 menusData = JSON.parse(JSON.stringify(DEFAULT_MENUS));
-                config = { ...DEFAULT_CONFIG };
-                aplicarRotacionAutomatica();
+                config = { ...DEFAULT_CONFIG, lealtad: { ...DEFAULT_CONFIG.lealtad } };
+                clientesLealtad = {};
                 mostrarToast('No se pudieron cargar los datos; se muestran los valores por defecto.', 'error');
             }
         }
@@ -803,6 +886,10 @@
             // Logout
             document.getElementById('btn-logout').addEventListener('click', () => {
                 try { localStorage.removeItem(STORAGE_KEYS.AUTH); } catch (e) { }
+                if (unsubscribeLealtadSnapshot) {
+                    unsubscribeLealtadSnapshot();
+                    unsubscribeLealtadSnapshot = null;
+                }
                 dashboard.classList.add('hidden');
                 loginScreen.classList.remove('hidden');
                 document.getElementById('login-password').value = '';
@@ -821,6 +908,25 @@
             renderProductsEditor();
             document.getElementById('footer-year').textContent = new Date().getFullYear();
             lucide.createIcons();
+            iniciarSyncClientesLealtad();
+        }
+
+        function iniciarSyncClientesLealtad() {
+            if (unsubscribeLealtadSnapshot) unsubscribeLealtadSnapshot();
+            unsubscribeLealtadSnapshot = DOC_TIENDA().onSnapshot((doc) => {
+                const data = doc.exists ? doc.data() : {};
+                clientesLealtad = data.clientesLealtad && typeof data.clientesLealtad === 'object'
+                    ? data.clientesLealtad
+                    : {};
+                solicitudesLealtad = data.solicitudesLealtad && typeof data.solicitudesLealtad === 'object'
+                    ? data.solicitudesLealtad
+                    : {};
+                renderClientesLealtad();
+                renderSolicitudesLealtad();
+            }, (error) => {
+                console.error('[Cookie Bliss] Error escuchando clientes de lealtad:', error);
+                mostrarToast('No se pudieron actualizar los clientes en tiempo real.', 'error');
+            });
         }
 
         // =============================================
@@ -844,16 +950,33 @@
         `;
                 container.appendChild(card);
             });
+            renderMenuTabs();
+        }
+
+        function renderMenuTabs() {
+            const tabs = document.getElementById('menu-tabs');
+            if (!tabs) return;
+            if (!menusData.some(m => m.id === activeTab)) activeTab = menusData[0].id;
+            tabs.innerHTML = '';
+            menusData.forEach(menu => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.tab = menu.id;
+                const isActive = menu.id === activeTab;
+                btn.className = `tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all ${isActive ? 'bg-cb-primary text-white' : 'bg-cb-bg text-cb-text hover:bg-cb-secondary/20'}`;
+                btn.textContent = menu.nombre;
+                tabs.appendChild(btn);
+            });
         }
 
         // =============================================
         // SECCIÓN B: CONFIGURACIÓN
         // =============================================
         function renderConfigInputs() {
-            document.getElementById('toggle-manual-close').checked = config.cierreManual;
-            document.getElementById('manual-close-label').textContent = config.cierreManual ? 'Pedidos cerrados' : 'Pedidos abiertos';
+            document.getElementById('pedidos-modo').value = config.pedidosModo || (config.cierreManual ? 'cerrado' : 'auto');
             document.getElementById('cierre-hora').value = config.horaCierre || '13:00';
             renderAvisoInputs();
+            renderLealtadInputs();
         }
 
         // =============================================
@@ -948,7 +1071,8 @@
         function autoSaveConfig() {
             clearTimeout(saveTimeout);
             saveTimeout = setTimeout(() => {
-                config.cierreManual = document.getElementById('toggle-manual-close').checked;
+                config.pedidosModo = document.getElementById('pedidos-modo').value;
+                config.cierreManual = config.pedidosModo === 'cerrado';
                 config.horaCierre = document.getElementById('cierre-hora').value || '13:00';
                 guardarEnNube().catch(e => {
                     console.error(e);
@@ -959,10 +1083,17 @@
 
         document.getElementById('cierre-hora')?.addEventListener('change', autoSaveConfig);
 
-        document.getElementById('toggle-manual-close')?.addEventListener('change', (e) => {
-            document.getElementById('manual-close-label').textContent = e.target.checked ? 'Pedidos cerrados' : 'Pedidos abiertos';
-            autoSaveConfig();
-            mostrarToast(e.target.checked ? 'Pedidos cerrados manualmente 🔴' : 'Pedidos abiertos 🟢', 'info');
+        document.getElementById('pedidos-modo')?.addEventListener('change', (e) => {
+            clearTimeout(saveTimeout);
+            config.pedidosModo = e.target.value;
+            config.cierreManual = config.pedidosModo === 'cerrado';
+            config.horaCierre = document.getElementById('cierre-hora').value || '13:00';
+            const mensajes = {
+                auto: 'Pedidos en modo automático ⏱️',
+                abierto: 'Pedidos abiertos manualmente 🟢',
+                cerrado: 'Pedidos cerrados manualmente 🔴'
+            };
+            guardarYNotificar(mensajes[e.target.value]);
         });
 
         document.getElementById('btn-reset-timer')?.addEventListener('click', () => {
@@ -999,6 +1130,10 @@
               </span>
               <span class="text-[11px] font-semibold text-cb-text/50">ID: ${prod.id}</span>
             </div>
+            <button type="button" data-product-action="delete" data-product-id="${prod.id}"
+              class="text-[11px] font-bold text-red-700 border border-red-300 rounded-full px-3 py-1.5 hover:bg-red-50 transition-all">
+              🗑️ Eliminar producto
+            </button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-4">
@@ -1049,6 +1184,14 @@
                   <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-cb-text/50">MXN</span>
                 </div>
               </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-cb-text/70 mb-1 uppercase tracking-wide">Tipo de tarjeta</label>
+                <select id="tipo-${prod.id}"
+                        class="w-full px-3 py-2.5 text-sm rounded-xl border border-cb-secondary/30 bg-cb-card text-cb-text focus:outline-none focus:ring-2 focus:ring-cb-secondary/50">
+                  <option value="galleta" ${prod.tipo === 'pay' ? '' : 'selected'}>Galleta</option>
+                  <option value="pay" ${prod.tipo === 'pay' ? 'selected' : ''}>Pay</option>
+                </select>
+              </div>
             </div>
 
           </div>
@@ -1087,11 +1230,15 @@
                 const urlInput = document.getElementById(`url-input-${prod.id}`);
                 urlInput?.addEventListener('input', (e) => {
                     const url = e.target.value.trim();
+                    const prev = document.getElementById(`img-preview-${prod.id}`);
                     if (url) {
-                        const prev = document.getElementById(`img-preview-${prod.id}`);
                         prev.src = url;
                         prev.classList.remove('hidden');
                         document.getElementById(`img-empty-${prod.id}`).classList.add('hidden');
+                    } else {
+                        prev.removeAttribute('src');
+                        prev.classList.add('hidden');
+                        document.getElementById(`img-empty-${prod.id}`).classList.remove('hidden');
                     }
                 });
 
@@ -1106,37 +1253,128 @@
                     await guardarYNotificar('Imagen eliminada 🗑️');
                 });
             });
+
+            container.onclick = async (e) => {
+                const button = e.target.closest('[data-product-action="delete"]');
+                if (!button) return;
+                const index = menu.productos.findIndex(p => p.id === button.dataset.productId);
+                if (index < 0) return;
+                const product = menu.productos[index];
+                if (!confirm(`¿Eliminar "${product.nombre || 'este producto'}" de ${menu.nombre}?`)) return;
+
+                sincronizarCamposProductos(menu);
+                menu.productos.splice(index, 1);
+                const guardado = await guardarYNotificar('Producto eliminado');
+                if (!guardado) menu.productos.splice(index, 0, product);
+                renderProductsEditor();
+            };
         }
 
-        // Tabs
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                activeTab = btn.dataset.tab;
-                document.querySelectorAll('.tab-btn').forEach(b => {
-                    const isActive = b.dataset.tab === activeTab;
-                    b.className = `tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all ${isActive ? 'bg-cb-primary text-white' : 'bg-cb-bg text-cb-text hover:bg-cb-secondary/20'
-                        }`;
-                });
-                renderProductsEditor();
+        function sincronizarCamposProductos(menu) {
+            menu.productos.forEach(prod => {
+                const nombre = document.getElementById(`nombre-${prod.id}`);
+                const desc = document.getElementById(`desc-${prod.id}`);
+                const precio = document.getElementById(`precio-${prod.id}`);
+                const url = document.getElementById(`url-input-${prod.id}`);
+                const tipo = document.getElementById(`tipo-${prod.id}`);
+                if (nombre) prod.nombre = nombre.value.trim();
+                if (desc) prod.descripcion = desc.value.trim();
+                if (precio) prod.precio = Math.max(0, parseFloat(precio.value) || 0);
+                if (url) prod.imagen = url.value.trim();
+                if (tipo) prod.tipo = tipo.value;
             });
+        }
+
+        document.getElementById('btn-add-product')?.addEventListener('click', () => {
+            const menu = menusData.find(m => m.id === activeTab);
+            if (!menu) return;
+            const id = `producto-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+            menu.productos.push({
+                id,
+                nombre: 'Nuevo producto',
+                descripcion: '',
+                precio: 0,
+                imagen: '',
+                tipo: 'galleta'
+            });
+            renderProductsEditor();
+            document.getElementById(`nombre-${id}`)?.focus();
+            mostrarToast('Producto agregado al editor. Guarda los cambios para publicarlo.', 'info');
+        });
+
+        // Tabs
+        document.getElementById('menu-tabs')?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.tab-btn');
+            if (!btn) return;
+            const menuActual = menusData.find(m => m.id === activeTab);
+            if (menuActual) sincronizarCamposProductos(menuActual);
+            activeTab = btn.dataset.tab;
+            renderMenuTabs();
+            renderProductsEditor();
+        });
+
+        function siguienteNombreRotacion() {
+            const nombres = new Set(menusData.map(m => m.nombre));
+            for (let i = 0; i < 26 * 4; i++) {
+                const letra = String.fromCharCode(65 + (i % 26)) + (i >= 26 ? String(Math.floor(i / 26) + 1) : '');
+                const nombre = `Rotación ${letra}`;
+                if (!nombres.has(nombre)) return nombre;
+            }
+            return `Rotación ${menusData.length + 1}`;
+        }
+
+        document.getElementById('btn-add-rotation')?.addEventListener('click', async () => {
+            const actual = menusData.find(m => m.id === activeTab);
+            if (actual) sincronizarCamposProductos(actual);
+            const uid = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+            const galleta = (n) => ({ id: `r${uid}-galleta-${n}`, nombre: `Galleta ${n}`, descripcion: '', precio: 35, imagen: '', tipo: 'galleta' });
+            const nueva = {
+                id: `semana-${uid}`,
+                nombre: siguienteNombreRotacion(),
+                activo: false,
+                badge: '🔒 PRÓXIMAMENTE / PRÓXIMA ROTACIÓN',
+                productos: [
+                    galleta(1), galleta(2), galleta(3),
+                    { id: `r${uid}-pay-1`, nombre: 'Pay de Queso', descripcion: 'Rebanada de nuestro pay de queso artesanal.', precio: 40, imagen: IMAGEN_PAY_DEFAULT, tipo: 'pay' }
+                ]
+            };
+            const tabAnterior = activeTab;
+            menusData.push(nueva);
+            activeTab = nueva.id;
+            const guardado = await guardarYNotificar(`${nueva.nombre} creada 🎉`);
+            if (!guardado) {
+                menusData = menusData.filter(m => m.id !== nueva.id);
+                activeTab = tabAnterior;
+            }
+            renderMenuSelector();
+            renderProductsEditor();
+        });
+
+        document.getElementById('btn-delete-rotation')?.addEventListener('click', async () => {
+            if (menusData.length <= 1) {
+                mostrarToast('Debe quedar al menos una rotación.', 'error');
+                return;
+            }
+            const index = menusData.findIndex(m => m.id === activeTab);
+            if (index < 0) return;
+            const menu = menusData[index];
+            if (!confirm(`¿Eliminar "${menu.nombre}" y todos sus productos? Esta acción no se puede deshacer.`)) return;
+
+            menusData.splice(index, 1);
+            activeTab = menusData[Math.min(index, menusData.length - 1)].id;
+            const guardado = await guardarYNotificar('Rotación eliminada');
+            if (!guardado) {
+                menusData.splice(index, 0, menu);
+                activeTab = menu.id;
+            }
+            renderMenuSelector();
+            renderProductsEditor();
         });
 
         // Guardar todos los cambios
         document.getElementById('btn-save-all')?.addEventListener('click', async () => {
-            menusData.forEach(menu => {
-                menu.productos.forEach(prod => {
-                    const nombre = document.getElementById(`nombre-${prod.id}`);
-                    const desc = document.getElementById(`desc-${prod.id}`);
-                    const precio = document.getElementById(`precio-${prod.id}`);
-                    const url = document.getElementById(`url-input-${prod.id}`);
-
-                    if (nombre) prod.nombre = nombre.value.trim();
-                    if (desc) prod.descripcion = desc.value.trim();
-                    if (precio) prod.precio = parseFloat(precio.value) || 0;
-                    if (url) prod.imagen = url.value.trim();
-                });
-            });
-
+            const menu = menusData.find(m => m.id === activeTab);
+            if (menu) sincronizarCamposProductos(menu);
             await guardarYNotificar('¡Cambios guardados correctamente! 🎉');
         });
 
@@ -1144,11 +1382,346 @@
         document.getElementById('btn-reset-all')?.addEventListener('click', async () => {
             if (!confirm('¿Restaurar todos los datos por defecto? Se perderán tus cambios.')) return;
             menusData = JSON.parse(JSON.stringify(DEFAULT_MENUS));
-            config = { ...DEFAULT_CONFIG };
+            config = { ...DEFAULT_CONFIG, lealtad: { ...DEFAULT_CONFIG.lealtad } };
             await guardarYNotificar('Datos restaurados');
             renderMenuSelector();
             renderConfigInputs();
             renderProductsEditor();
+        });
+
+        // =============================================
+        // TARJETA DE LEALTAD
+        // =============================================
+        const soloDigitos = (s) => String(s || '').replace(/\D/g, '');
+
+        // Formato de teléfono: XXX-XXX-XXXX (se guarda siempre solo con dígitos)
+        function formatearTelefono(d) {
+            d = soloDigitos(d).slice(0, 10);
+            if (d.length > 6) return `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}`;
+            if (d.length > 3) return `${d.slice(0, 3)}-${d.slice(3)}`;
+            return d;
+        }
+
+        function codigoPaisActual(select, otro) {
+            if (select.value !== 'otro') return select.value;
+            const d = soloDigitos(otro.value);
+            return d ? '+' + d.slice(0, 3) : '';
+        }
+
+        function fijarCodigoPais(select, otro, codigo) {
+            const c = codigo || '+52';
+            if (c === '+52' || c === '+1') {
+                select.value = c;
+                otro.classList.add('hidden');
+                otro.value = '';
+            } else {
+                select.value = 'otro';
+                otro.classList.remove('hidden');
+                otro.value = c;
+            }
+        }
+
+        function enlazarTelefono(input, select, otro) {
+            const procesar = () => {
+                const raw = input.value.trim();
+                let resto = raw;
+                const m = raw.match(/^\+\s*(52|1)/);
+                if (m) {
+                    fijarCodigoPais(select, otro, '+' + m[1]);
+                    resto = raw.slice(m[0].length);
+                } else if (raw.startsWith('+')) {
+                    return;
+                }
+                let d = soloDigitos(resto);
+                const cod = soloDigitos(codigoPaisActual(select, otro));
+                if (!m && d.length > 10 && cod && d.startsWith(cod)) d = d.slice(cod.length);
+                input.value = formatearTelefono(d);
+            };
+            input.addEventListener('input', procesar);
+            select.addEventListener('change', () => {
+                otro.classList.toggle('hidden', select.value !== 'otro');
+                (select.value === 'otro' ? otro : input).focus();
+                procesar();
+            });
+            otro.addEventListener('input', () => {
+                const d = soloDigitos(otro.value).slice(0, 3);
+                otro.value = d ? '+' + d : '';
+            });
+        }
+
+        // Campo de búsqueda: nombre o teléfono; solo se da formato si parece teléfono
+        function formatearConsulta(raw) {
+            const t = String(raw || '').trim();
+            if (!t || !/^[\d\s()+-]+$/.test(t)) return raw;
+            let resto = t;
+            const m = t.match(/^\+\s*(52|1)/);
+            if (m) resto = t.slice(m[0].length);
+            else if (t.startsWith('+')) return raw;
+            let d = soloDigitos(resto);
+            if (!m && ((d.length === 12 && d.startsWith('52')) || (d.length === 11 && d.startsWith('1')))) d = d.slice(d.startsWith('52') ? 2 : 1);
+            return formatearTelefono(d);
+        }
+
+        function renderSolicitudesLealtad() {
+            const bloque = document.getElementById('lealtad-solicitudes');
+            const lista = document.getElementById('lealtad-solicitudes-lista');
+            if (!bloque || !lista) return;
+            const pendientes = Object.values(solicitudesLealtad)
+                .filter(s => s && s.estado === 'pendiente')
+                .sort((a, b) => (a.creadoEn || 0) - (b.creadoEn || 0));
+            bloque.classList.toggle('hidden', pendientes.length === 0);
+            document.getElementById('lealtad-solicitudes-total').textContent = `(${pendientes.length})`;
+            lista.innerHTML = pendientes.map(s => `
+                <div class="rounded-xl bg-cb-card border border-cb-secondary/30 p-3 flex flex-col sm:flex-row sm:items-center gap-2">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-cb-primary truncate">${escHtml(s.nombre || 'Sin nombre')}</p>
+                    <p class="text-[11px] text-cb-text/60">📱 ${escHtml(s.lada || '+52')} ${escHtml(formatearTelefono(s.whatsapp))}</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" data-solicitud="aprobar" data-id="${escHtml(s.id)}"
+                      class="px-4 h-9 rounded-full text-xs font-bold bg-cb-wa text-white">✅ Aprobar</button>
+                    <button type="button" data-solicitud="rechazar" data-id="${escHtml(s.id)}"
+                      class="px-4 h-9 rounded-full text-xs font-bold text-red-700 border border-red-300">🗑️ Rechazar</button>
+                  </div>
+                </div>`).join('');
+        }
+
+        function renderLealtadInputs() {
+            document.getElementById('toggle-lealtad').checked = config.lealtad.activo === true;
+            document.getElementById('lealtad-label').textContent = config.lealtad.activo ? 'Lealtad activada' : 'Lealtad desactivada';
+            document.getElementById('lealtad-recompensa-input').value = config.lealtad.recompensa || '';
+            renderClientesLealtad();
+            renderSolicitudesLealtad();
+        }
+
+        function renderClientesLealtad() {
+            const lista = document.getElementById('lealtad-lista');
+            const q = document.getElementById('cliente-buscar').value.trim().toLowerCase();
+            const qDig = soloDigitos(q);
+            const esWhatsApp = /^[\d\s()+-]+$/.test(q) && qDig.length === 10;
+            const todos = Object.values(clientesLealtad);
+            const existeNumero = esWhatsApp && todos.some(c => soloDigitos(c.whatsapp).slice(-10) === qDig);
+            const crearRapido = document.getElementById('lealtad-crear-rapido');
+            const mostrarCrearRapido = esWhatsApp && !existeNumero;
+            const estabaOculto = crearRapido.classList.contains('hidden');
+            crearRapido.classList.toggle('hidden', !mostrarCrearRapido);
+            if (mostrarCrearRapido && estabaOculto) {
+                document.getElementById('lealtad-rapido-nombre').value = '';
+                document.getElementById('lealtad-rapido-sello').checked = false;
+            }
+            const filtrados = todos
+                .filter(c => !q || (c.nombre || '').toLowerCase().includes(q) || (qDig && soloDigitos(c.whatsapp).includes(qDig)))
+                .sort((a, b) => (b.sellos >= 10) - (a.sellos >= 10) || (a.nombre || a.whatsapp).localeCompare(b.nombre || b.whatsapp));
+
+            const listos = todos.filter(c => c.sellos >= 10).length;
+            document.getElementById('lealtad-resumen').textContent =
+                `${todos.length} cliente(s) registrados · ${listos} con recompensa lista`;
+
+            if (!filtrados.length) {
+                lista.innerHTML = '<p class="text-sm text-cb-text/50 text-center py-6">Sin clientes para mostrar.</p>';
+                return;
+            }
+            lista.innerHTML = filtrados.map(c => {
+                const listo = c.sellos >= 10;
+                return `
+                <div class="rounded-2xl border p-3 flex flex-col sm:flex-row sm:items-center gap-3 ${listo ? 'border-cb-primary bg-cb-secondary/20' : 'border-cb-secondary/20 bg-cb-bg/40'}">
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold text-cb-primary truncate">${escHtml(c.nombre || 'Sin nombre')} ${listo ? '🎉' : ''}</p>
+                    <p class="text-[11px] text-cb-text/60">📱 ${escHtml(c.lada || '+52')} ${escHtml(formatearTelefono(c.whatsapp))} · Canjes: ${c.canjes || 0}</p>
+                    <div class="flex items-center gap-1 mt-1.5">${Array.from({ length: 10 }, (_, i) =>
+                        `<span class="w-3.5 h-3.5 rounded-full ${i < c.sellos ? 'bg-cb-primary' : 'bg-cb-secondary/30'}"></span>`).join('')}
+                      <span class="ml-2 text-[11px] font-bold text-cb-text">${c.sellos}/10</span></div>
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <button type="button" data-lealtad="restar" data-id="${escHtml(c.id)}" ${c.sellos <= 0 ? 'disabled' : ''}
+                      class="w-9 h-9 rounded-full bg-cb-card border border-cb-secondary/40 font-bold text-cb-primary disabled:opacity-30">−</button>
+                    <button type="button" data-lealtad="sumar" data-id="${escHtml(c.id)}" ${c.sellos >= 10 ? 'disabled' : ''}
+                      class="w-9 h-9 rounded-full bg-cb-primary text-white font-bold disabled:opacity-30">+</button>
+                    <button type="button" data-lealtad="canjear" data-id="${escHtml(c.id)}" ${listo ? '' : 'disabled'}
+                      class="px-3 h-9 rounded-full text-xs font-bold bg-cb-wa text-white disabled:opacity-30">🎁 Canjear recompensa</button>
+                    <button type="button" data-lealtad="borrar" data-id="${escHtml(c.id)}" aria-label="Eliminar cliente"
+                      class="w-9 h-9 rounded-full text-cb-text/50 hover:text-red-600">🗑️</button>
+                  </div>
+                </div>`;
+            }).join('');
+        }
+
+        function guardarClienteLealtad(c) {
+            return DOC_TIENDA().set({ clientesLealtad: { [c.id]: c } }, { merge: true });
+        }
+
+        async function crearClienteLealtad(nombre, whatsapp, sellos = 0, lada = '+52') {
+            const id = soloDigitos(whatsapp).slice(-10);
+            if (id.length !== 10) throw new Error('WhatsApp inválido');
+            const ref = DOC_TIENDA();
+            let resultado;
+            await db.runTransaction(async (transaction) => {
+                const snap = await transaction.get(ref);
+                const remotos = snap.exists ? (snap.data().clientesLealtad || {}) : {};
+                const existente = Object.values(remotos).find(c => soloDigitos(c.whatsapp).slice(-10) === id);
+                if (existente) {
+                    resultado = { cliente: existente, creado: false };
+                    return;
+                }
+                const cliente = { id, nombre: nombre.trim(), whatsapp: id, lada, sellos, canjes: 0 };
+                transaction.set(ref, { clientesLealtad: { [id]: cliente } }, { merge: true });
+                resultado = { cliente, creado: true };
+            });
+            return resultado;
+        }
+
+        async function guardarLealtadConfig(mensajeOk) {
+            config.lealtad = {
+                activo: document.getElementById('toggle-lealtad').checked,
+                recompensa: document.getElementById('lealtad-recompensa-input').value.trim() || '1 galleta gratis'
+            };
+            document.getElementById('lealtad-label').textContent = config.lealtad.activo ? 'Lealtad activada' : 'Lealtad desactivada';
+            await guardarYNotificar(mensajeOk);
+        }
+
+        document.getElementById('toggle-lealtad')?.addEventListener('change', (e) =>
+            guardarLealtadConfig(e.target.checked ? 'Tarjeta de lealtad activada 🎁' : 'Tarjeta de lealtad desactivada'));
+        document.getElementById('btn-save-lealtad')?.addEventListener('click', () => guardarLealtadConfig('Recompensa guardada 🎁'));
+        document.getElementById('cliente-buscar')?.addEventListener('input', (e) => {
+            e.target.value = formatearConsulta(e.target.value);
+            renderClientesLealtad();
+        });
+
+        enlazarTelefono(
+            document.getElementById('cliente-whatsapp'),
+            document.getElementById('cliente-lada'),
+            document.getElementById('cliente-lada-otro')
+        );
+
+        document.getElementById('lealtad-solicitudes-lista')?.addEventListener('click', async (e) => {
+            const btn = e.target.closest('[data-solicitud]');
+            if (!btn || btn.disabled) return;
+            const id = btn.dataset.id;
+            const sol = solicitudesLealtad[id];
+            if (!sol) return;
+            const accion = btn.dataset.solicitud;
+            const nombreMostrado = sol.nombre || formatearTelefono(sol.whatsapp);
+            if (accion === 'rechazar' && !confirm(`¿Rechazar y eliminar la solicitud de ${nombreMostrado}?`)) return;
+            btn.disabled = true;
+            try {
+                if (accion === 'aprobar') {
+                    await db.runTransaction(async (transaction) => {
+                        const ref = DOC_TIENDA();
+                        const snap = await transaction.get(ref);
+                        const data = snap.exists ? snap.data() : {};
+                        const remota = (data.solicitudesLealtad || {})[id];
+                        if (!remota) throw new Error('La solicitud ya no existe');
+                        const existente = Object.values(data.clientesLealtad || {}).find(c => soloDigitos(c.whatsapp).slice(-10) === id);
+                        const cambios = { ['solicitudesLealtad.' + id]: firebase.firestore.FieldValue.delete() };
+                        if (!existente) {
+                            cambios['clientesLealtad.' + id] = {
+                                id, nombre: remota.nombre || '', whatsapp: id, lada: remota.lada || '+52', sellos: 0, canjes: 0
+                            };
+                        }
+                        transaction.update(ref, cambios);
+                    });
+                    if (!clientesLealtad[id]) {
+                        clientesLealtad[id] = { id, nombre: sol.nombre || '', whatsapp: id, lada: sol.lada || '+52', sellos: 0, canjes: 0 };
+                    }
+                    mostrarToast('Solicitud aprobada: tarjeta creada con 0 sellos ✅', 'exito');
+                } else {
+                    await DOC_TIENDA().update({ ['solicitudesLealtad.' + id]: firebase.firestore.FieldValue.delete() });
+                    mostrarToast('Solicitud eliminada', 'exito');
+                }
+                delete solicitudesLealtad[id];
+            } catch (err) {
+                console.error(err);
+                mostrarToast('No se pudo procesar la solicitud. Revisa tu conexión.', 'error');
+            }
+            renderSolicitudesLealtad();
+            renderClientesLealtad();
+        });
+
+        document.getElementById('form-cliente')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nombre = document.getElementById('cliente-nombre').value.trim();
+            const whatsapp = soloDigitos(document.getElementById('cliente-whatsapp').value).slice(0, 10);
+            const lada = codigoPaisActual(document.getElementById('cliente-lada'), document.getElementById('cliente-lada-otro'));
+            if (whatsapp.length !== 10) {
+                mostrarToast('Escribe un WhatsApp válido (10 dígitos)', 'error');
+                return;
+            }
+            if (!/^\+\d{1,3}$/.test(lada)) {
+                mostrarToast('Escribe un código de país válido (ej. +52)', 'error');
+                return;
+            }
+            try {
+                const resultado = await crearClienteLealtad(nombre, whatsapp, 0, lada);
+                if (!resultado.creado) {
+                    mostrarToast('Ese número ya está registrado', 'error');
+                    return;
+                }
+                const cliente = resultado.cliente;
+                clientesLealtad[cliente.id] = cliente;
+                e.target.reset();
+                fijarCodigoPais(document.getElementById('cliente-lada'), document.getElementById('cliente-lada-otro'), '+52');
+                renderClientesLealtad();
+                mostrarToast('Cliente registrado ✅', 'exito');
+            } catch (err) {
+                console.error(err);
+                mostrarToast('No se pudo registrar al cliente. Revisa tu conexión.', 'error');
+            }
+        });
+
+        document.getElementById('btn-lealtad-crear-rapido')?.addEventListener('click', async () => {
+            const busqueda = document.getElementById('cliente-buscar').value.trim();
+            const buscar = soloDigitos(busqueda);
+            if (!/^[\d\s()+-]+$/.test(busqueda) || buscar.length !== 10) {
+                mostrarToast('Busca un WhatsApp de exactamente 10 dígitos', 'error');
+                return;
+            }
+            const nombre = document.getElementById('lealtad-rapido-nombre').value.trim();
+            const sellos = document.getElementById('lealtad-rapido-sello').checked ? 1 : 0;
+            try {
+                const resultado = await crearClienteLealtad(nombre, buscar, sellos);
+                if (!resultado.creado) {
+                    clientesLealtad[resultado.cliente.id] = resultado.cliente;
+                    mostrarToast('Ese WhatsApp ya tiene una tarjeta', 'info');
+                } else {
+                    clientesLealtad[resultado.cliente.id] = resultado.cliente;
+                    mostrarToast(sellos ? 'Tarjeta creada con su primer sello ✅' : 'Tarjeta creada ✅', 'exito');
+                }
+                renderClientesLealtad();
+            } catch (err) {
+                console.error(err);
+                mostrarToast('No se pudo crear la tarjeta. Revisa tu conexión.', 'error');
+            }
+        });
+
+        document.getElementById('lealtad-lista')?.addEventListener('click', async (e) => {
+            const btn = e.target.closest('[data-lealtad]');
+            if (!btn || btn.disabled) return;
+            const c = clientesLealtad[btn.dataset.id];
+            if (!c) return;
+            const accion = btn.dataset.lealtad;
+            const previo = { ...c };
+            try {
+                if (accion === 'borrar') {
+                    if (!confirm(`¿Eliminar a ${c.nombre || c.whatsapp} y su tarjeta?`)) return;
+                    await DOC_TIENDA().set({ clientesLealtad: { [c.id]: firebase.firestore.FieldValue.delete() } }, { merge: true });
+                    delete clientesLealtad[c.id];
+                } else {
+                    if (accion === 'sumar') c.sellos = Math.min(10, c.sellos + 1);
+                    else if (accion === 'restar') c.sellos = Math.max(0, c.sellos - 1);
+                    else if (accion === 'canjear') {
+                        if (!confirm(`¿Canjear la recompensa de ${c.nombre || c.whatsapp}? Sus sellos volverán a 0.`)) return;
+                        c.sellos = 0;
+                        c.canjes = (c.canjes || 0) + 1;
+                    }
+                    await guardarClienteLealtad(c);
+                    if (accion === 'canjear') mostrarToast('Recompensa canjeada 🎁', 'exito');
+                }
+            } catch (err) {
+                console.error(err);
+                Object.assign(c, previo);
+                mostrarToast('No se pudo guardar el cambio. Revisa tu conexión.', 'error');
+            }
+            renderClientesLealtad();
         });
 
         // =============================================
